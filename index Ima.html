@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ima | Professional Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0b0c10;
+            --bg-light: #1f2833;
+            --text-color: #c5a880; /* Elegant Gold */
+            --text-light: #ffffff;
+            --text-muted: #a8a8a8;
+            --accent-color: #c5a880;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 12, 16, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.1);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            background: linear-gradient(rgba(11, 12, 16, 0.8), rgba(11, 12, 16, 0.95)), 
+                        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop') no-repeat center center/cover;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content p.subtitle {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        .hero-content p.bio {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border: 1px solid var(--accent-color);
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: 0.4s;
+            background: transparent;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(197, 168, 128, 0.2);
+        }
+
+        /* --- SECTION STYLES --- */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+            margin: 15px auto 0;
+        }
+
+        /* --- EXPERIENCE (TIMELINE) --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(197, 168, 128, 0.2);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            right: -6px;
+            background-color: var(--bg-color);
+            border: 2px solid var(--accent-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        .right::after { left: -6px; }
+
+        .timeline-content {
+            padding: 25px;
+            background: var(--bg-light);
+            position: relative;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .right .timeline-content {
+            border-left: none;
+            border-right: 3px solid var(--accent-color);
+        }
+
+        .time-date {
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .timeline-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* --- ACHIEVEMENTS & CARREER --- */
+        .achieve-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .achieve-card {
+            background: var(--bg-light);
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(197, 168, 128, 0.05);
+            transition: 0.3s;
+        }
+
+        .achieve-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        .achieve-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .achieve-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .achieve-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* --- CONTACT --- */
+        .contact-info {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .social-icons a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: 0.3s;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(197, 168, 128, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            color: var(--bg-color);
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 5px 15px rgba(197, 168, 128, 0.3);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #060709;
+            border-top: 1px solid rgba(197, 168, 128, 0.05);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media screen and (max-width: 768px) {
+            header { padding: 20px 5%; }
+            nav { display: none; } /* Untuk simplisitas, nav disembunyikan di mobile */
+            
+            .hero-content h1 { font-size: 2.8rem; }
+            
+            .timeline::after { left: 31px; }
+            .timeline-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-container::after { left: 25px; }
+            .right { left: 0%; }
+            .right .timeline-content { border-right: none; border-left: 3px solid var(--accent-color); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">IMA.</a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#experience">Pengalaman</a>
+            <a href="#achievements">Pencapaian</a>
+            <a href="#contact">Kontak</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="subtitle">Creative Mind & Tech Enthusiast</p>
+            <h1>Halo, Saya <span>Ima</span>.<br>Mahasiswa & UI/UX Designer.</h1>
+            <p class="bio">
+                Saya adalah mahasiswa tingkat akhir Jurusan Teknik Informatika yang berfokus pada menjembatani estetika visual dengan fungsionalitas kode. Menaruh minat besar pada pengembangan antarmuka web modern yang tidak hanya elegan secara visual, tetapi juga intuitif bagi pengguna.
+            </p>
+            <a href="#contact" class="btn">Mari Berkolaborasi</a>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Pengalaman Kerja</h2>
+        <div class="timeline">
+            
+            <div class="timeline-container left">
+                <div class="timeline-content">
+                    <div class="time-date">2025 - SEKARANG</div>
+                    <h3>Freelance UI/UX Designer</h3>
+                    <h4>Fiverr & Upwork (Remotely)</h4>
+                    <p>Merancang *wireframe*, *high-fidelity prototype*, dan *user flow* untuk lebih dari 15 proyek aplikasi web dan *mobile* klien internasional menggunakan Figma dan Adobe XD.</p>
+                </div>
+            </div>
+
+            <div class="timeline-container right">
+                <div class="timeline-content">
+                    <div class="time-date">JULI - DESEMBER 2025</div>
+                    <h3>UI/UX & Frontend Intern</h3>
+                    <h4>PT. Inovasi Teknologi Karya</h4>
+                    <p>Berkolaborasi dengan tim pengembang untuk mendesain ulang sistem manajemen internal perusahaan, serta mentransformasikan desain tersebut ke dalam komponen siap pakai menggunakan Tailwind CSS.</p>
+                </div>
+            </div>
+
+            <div class="timeline-container left">
+                <div class="timeline-content">
+                    <div class="time-date">2024 - 2025</div>
+                    <h3>Asisten Laboratorium Komputer</h3>
+                    <h4>Universitas Teknologi Nusantara</h4>
+                    <p>Membimbing adik tingkat dalam praktikum mata kuliah Desain Web Dasar dan Algoritma Pemrograman, serta membantu memelihara infrastruktur jaringan laboratorium.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="achievements" style="background-color: #0d0f14;">
+        <h2 class="section-title">Pencapaian & Karir</h2>
+        <div class="achieve-grid">
+            
+            <div class="achieve-card">
+                <i class="fa-solid fa-trophy"></i>
+                <h3>Juara 1 UI/UX Design Competition</h3>
+                <p>Meraih penghargaan utama dalam ajang Nasional TechFest 2025 melalui inovasi desain aplikasi mitigasi bencana alam yang *user-friendly*.</p>
+            </div>
+
+            <div class="achieve-card">
+                <i class="fa-solid fa-certificate"></i>
+                <h3>Certified Google UX Designer</h3>
+                <p>Menyelesaikan sertifikasi profesional berskala global dari Google yang mencakup riset pengguna, pembuatan arsitektur informasi, hingga *usable testing*.</p>
+            </div>
+
+            <div class="achieve-card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>Penerima Beasiswa Prestasi</h3>
+                <p>Dianugerahi beasiswa penuh atas pencapaian akademik konsisten dengan IPK 3.92 hingga semester enam.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Hubungi Saya</h2>
+        <div class="contact-info">
+            <p>Saya selalu terbuka untuk diskusi proyek, tawaran magang, atau sekadar bertukar ide kreatif seputar dunia desain dan teknologi.</p>
+            
+            <div class="social-icons">
+                <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://github.com" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:ima@example.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+
+            <p style="font-size: 0.9rem; color: var(--accent-color);">
+                <i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i> Makassar, Indonesia
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ima. Crafted with Passion & Elegance.</p>
+    </footer>
+
+</body>
+</html>
